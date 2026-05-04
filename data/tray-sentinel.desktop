@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Tray Sentinel
+Comment=Lightweight system tray indicator with rotating status icons
+Exec=tray-sentinel
+Icon=tray-sentinel-888780
+Terminal=false
+Categories=Utility;Monitor;
+X-MATE-Autostart-Phase=Applications
+X-MATE-Autostart-Delay=3
+StartupNotify=false

@@ -1,0 +1,69 @@
+# tray-sentinel configuration
+# Location: ~/.config/tray-sentinel/config.yaml
+
+# ── General ──────────────────────────────────────────────────────────────────
+general:
+  # Seconds between rotating to the next indicator in the tray
+  rotation_interval: 5
+
+  # Seconds between re-evaluating all plugin states
+  evaluation_interval: 30
+
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  log_level: INFO
+
+  # Log file path (empty string = stderr only)
+  log_file: ""
+
+# ── Icons ────────────────────────────────────────────────────────────────────
+icons:
+  # Directory where tray-sentinel looks for icon files.
+  # Icons are named: tray-sentinel-RRGGBB.png (e.g. tray-sentinel-e74c3c.png)
+  # The app generates missing icons automatically at startup.
+  #
+  # Default: /usr/share/icons/hicolor/22x22/apps
+  # You can point this to any directory your theme or panel expects.
+  icon_dir: "/usr/share/icons/hicolor/22x22/apps"
+
+  # Icon size in pixels (width and height, icons are square)
+  icon_size: 22
+
+  # Fallback icon name (used if no plugins are loaded)
+  fallback_icon: "tray-sentinel-888780"
+
+# ── Instance management ──────────────────────────────────────────────────────
+instance:
+  # PID file location
+  pid_file: "/tmp/tray-sentinel.pid"
+
+  # Seconds without heartbeat before considering an instance dead
+  watchdog_timeout: 30
+
+  # Seconds between watchdog heartbeats
+  heartbeat_interval: 10
+
+# ── Plugins ──────────────────────────────────────────────────────────────────
+# Each key under 'plugins' enables/configures a plugin by filename (without .py)
+# Plugins are loaded from ~/.config/tray-sentinel/plugins/
+#
+# Per-plugin options:
+#   enabled:  true/false
+#   interval: override evaluation interval (seconds)
+#   icon:     path to a small PNG/SVG badge icon for this plugin.
+#             Overlaid on the status color circle in the tray so you can
+#             tell which plugin is currently displayed at a glance.
+#             Leave empty or omit for color-only display.
+plugins:
+  claude_hours:
+    enabled: true
+    # Badge icon: download a small Claude logo PNG and set the path here.
+    # icon: "/home/youruser/.config/tray-sentinel/plugins/claude-badge.png"
+    # Override evaluation interval for this plugin (seconds)
+    # interval: 60
+
+  # Example: CPU temperature monitor (uncomment to enable)
+  # cpu_temp:
+  #   enabled: true
+  #   icon: "/home/youruser/.config/tray-sentinel/plugins/cpu-badge.png"
+  #   warn_threshold: 70
+  #   critical_threshold: 85
